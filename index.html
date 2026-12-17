@@ -20,17 +20,15 @@
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    
 
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+    
 
-    <link rel="stylesheet"
-        href="https://unpkg.com/aos@next/dist/aos.css">
+    
 
     <link rel="stylesheet" href="assets/css/style.css">
 
+<noscript><style>.preloader,.isel,.work-tools{display:none!important}</style></noscript>
 </head>
 
 <body>
@@ -39,7 +37,7 @@
 PRELOADER
 ===========================-->
 
-<div class="preloader">
+<div class="preloader" aria-hidden="true">
 
     <div class="loader-logo">
 
@@ -121,7 +119,7 @@ HEADER
 
             </a>
 
-            <button id="menuBtn">
+            <button id="menuBtn" type="button" aria-controls="nav" aria-label="Menú" aria-expanded="false">
 
                 <i class="fa-solid fa-bars"></i>
 
@@ -141,7 +139,7 @@ HERO
 
     <div class="hero-image">
 
-        <img src="assets/img/hero.png" alt="Metalúrgica Tres B">
+        <img fetchpriority="high" src="assets/img/hero.jpg" alt="Metalúrgica Tres B">
 
     </div>
 
@@ -198,7 +196,7 @@ EMPRESA
         <div class="about-image"
             data-aos="fade-right">
 
-            <img src="assets/img/fabrica.png"
+            <img src="assets/img/fabrica.jpg"
                 alt="Nuestra Empresa">
 
         </div>
@@ -403,7 +401,7 @@ desafíos de la industria actual.
 
                             <div class="service-image">
 
-                                <img src="assets/img/servicios/electroerosion.png"
+                                <img src="assets/img/servicios/electroerosion.jpg"
                                     alt="Electroerosión">
 
                             </div>
@@ -444,7 +442,7 @@ desafíos de la industria actual.
 
                             <div class="service-image">
 
-                                <img src="assets/img/servicios/matrices.png"
+                                <img src="assets/img/servicios/matrices.jpg"
                                     alt="Matrices">
 
                             </div>
@@ -485,7 +483,7 @@ desafíos de la industria actual.
 
                             <div class="service-image">
 
-                                <img src="assets/img/servicios/rectificado.png"
+                                <img src="assets/img/servicios/rectificado.jpg"
                                     alt="Rectificados">
 
                             </div>
@@ -524,7 +522,7 @@ desafíos de la industria actual.
 
                             <div class="service-image">
 
-                                <img src="assets/img/servicios/tungsteno.png"
+                                <img src="assets/img/servicios/tungsteno.jpg"
                                     alt="Carburo">
 
                             </div>
@@ -564,7 +562,7 @@ desafíos de la industria actual.
 
                             <div class="service-image">
 
-                                <img src="assets/img/servicios/cnc.png"
+                                <img src="assets/img/servicios/cnc.jpg"
                                     alt="CNC">
 
                             </div>
@@ -604,7 +602,7 @@ desafíos de la industria actual.
 
                             <div class="service-image">
 
-                                <img src="assets/img/servicios/especiales.png"
+                                <img src="assets/img/servicios/especiales.jpg"
                                     alt="Especiales">
 
                             </div>
@@ -650,7 +648,7 @@ desafíos de la industria actual.
 
             <section class="parallax">
 
-                <div class="parallax-overlay"></div>
+                <div class="depth" aria-hidden="true"></div><div class="parallax-overlay"></div>
 
                 <div class="container">
 
@@ -715,7 +713,7 @@ desafíos de la industria actual.
                         <article class="machine"
                             data-aos="fade-right">
 
-                            <img src="assets/img/maquinaria/1.png">
+                            <img src="assets/img/maquinaria/1.jpg">
 
                             <div>
 
@@ -739,7 +737,7 @@ desafíos de la industria actual.
                         <article class="machine"
                             data-aos="fade-left">
 
-                            <img src="assets/img/maquinaria/2.png">
+                            <img src="assets/img/maquinaria/2.jpg">
 
                             <div>
 
@@ -762,7 +760,7 @@ desafíos de la industria actual.
                         <article class="machine"
                             data-aos="fade-right">
 
-                            <img src="assets/img/maquinaria/3.png">
+                            <img src="assets/img/maquinaria/3.jpg">
 
                             <div>
 
@@ -807,57 +805,46 @@ desafíos de la industria actual.
 
                         <h2>
 
-                            Algunos de nuestros proyectos
+                            Piezas y procesos de precisión
 
                         </h2>
 
                     </div>
 
-                    <div class="gallery-grid">
-
-                        <a href="assets/img/galeria/1.jpg"
-                            class="glightbox">
-
-                            <img src="assets/img/galeria/1.jpg">
-
-                        </a>
-
-                        <a href="assets/img/galeria/2.jpg"
-                            class="glightbox">
-
-                            <img src="assets/img/galeria/2.jpg">
-
-                        </a>
-
-                        <a href="assets/img/galeria/3.jpg"
-                            class="glightbox">
-
-                            <img src="assets/img/galeria/3.jpg">
-
-                        </a>
-
-                        <a href="assets/img/galeria/4.jpg"
-                            class="glightbox">
-
-                            <img src="assets/img/galeria/4.jpg">
-
-                        </a>
-
-                        <a href="assets/img/galeria/5.jpg"
-                            class="glightbox">
-
-                            <img src="assets/img/galeria/5.jpg">
-
-                        </a>
-
-                        <a href="assets/img/galeria/6.jpg"
-                            class="glightbox">
-
-                            <img src="assets/img/galeria/6.jpg">
-
-                        </a>
-
-                    </div>
+                    <div class="work-tools"><button type="button" aria-pressed="true" data-mode="panels">Carrusel</button><button type="button" aria-pressed="false" data-mode="grid">Mosaico</button></div>
+<div class="isel">
+<div class="isel__list" role="radiogroup" aria-label="Especialidades del taller">
+<button class="isel__option" type="button" role="radio" aria-checked="true" tabindex="0" style="--isel-i:0" aria-label="Mecanizado CNC">
+<img class="isel__img" src="assets/img/galeria/1.jpg" alt="Bloque de aluminio con canales y alojamientos fresados" loading="lazy" decoding="async" draggable="false">
+<span class="isel__shade"></span><span class="isel__label"><span class="isel__icon">01</span><span class="isel__info"><span class="isel__title">Mecanizado CNC</span></span></span></button>
+<button class="isel__option" type="button" role="radio" aria-checked="false" tabindex="-1" style="--isel-i:1" aria-label="Matricería">
+<img class="isel__img" src="assets/img/galeria/2.jpg" alt="Matriz de estampado con columnas guía" loading="lazy" decoding="async" draggable="false">
+<span class="isel__shade"></span><span class="isel__label"><span class="isel__icon">02</span><span class="isel__info"><span class="isel__title">Matricería</span></span></span></button>
+<button class="isel__option" type="button" role="radio" aria-checked="false" tabindex="-1" style="--isel-i:2" aria-label="Rectificado">
+<img class="isel__img" src="assets/img/galeria/3.jpg" alt="Ejes escalonados con terminación rectificada" loading="lazy" decoding="async" draggable="false">
+<span class="isel__shade"></span><span class="isel__label"><span class="isel__icon">03</span><span class="isel__info"><span class="isel__title">Rectificado</span></span></span></button>
+<button class="isel__option" type="button" role="radio" aria-checked="false" tabindex="-1" style="--isel-i:3" aria-label="Carburo de tungsteno">
+<img class="isel__img" src="assets/img/galeria/4.jpg" alt="Anillos y bujes de carburo de tungsteno" loading="lazy" decoding="async" draggable="false">
+<span class="isel__shade"></span><span class="isel__label"><span class="isel__icon">04</span><span class="isel__info"><span class="isel__title">Carburo de tungsteno</span></span></span></button>
+<button class="isel__option" type="button" role="radio" aria-checked="false" tabindex="-1" style="--isel-i:4" aria-label="Electroerosión">
+<img class="isel__img" src="assets/img/galeria/5.jpg" alt="Punzón y matriz con perfil de estrella" loading="lazy" decoding="async" draggable="false">
+<span class="isel__shade"></span><span class="isel__label"><span class="isel__icon">05</span><span class="isel__info"><span class="isel__title">Electroerosión</span></span></span></button>
+<button class="isel__option" type="button" role="radio" aria-checked="false" tabindex="-1" style="--isel-i:5" aria-label="Piezas especiales">
+<img class="isel__img" src="assets/img/galeria/6.jpg" alt="Engranaje helicoidal con cubo mecanizado" loading="lazy" decoding="async" draggable="false">
+<span class="isel__shade"></span><span class="isel__label"><span class="isel__icon">06</span><span class="isel__info"><span class="isel__title">Piezas especiales</span></span></span></button>
+</div>
+<div class="work-controls"><button type="button" data-prev aria-label="Anterior">←</button><button type="button" data-open>Ampliar imagen ⤢</button><button type="button" data-next aria-label="Siguiente">→</button></div>
+</div>
+<div class="gallery-grid">
+<a href="assets/img/galeria/1.jpg" class="glightbox" aria-label="Ampliar Mecanizado CNC"><img src="assets/img/galeria/1.jpg" alt="Bloque de aluminio con canales y alojamientos fresados" width="621" height="412" decoding="async" loading="lazy"></a>
+<a href="assets/img/galeria/2.jpg" class="glightbox" aria-label="Ampliar Matricería"><img src="assets/img/galeria/2.jpg" alt="Matriz de estampado con columnas guía" width="621" height="412" decoding="async" loading="lazy"></a>
+<a href="assets/img/galeria/3.jpg" class="glightbox" aria-label="Ampliar Rectificado"><img src="assets/img/galeria/3.jpg" alt="Ejes escalonados con terminación rectificada" width="621" height="412" decoding="async" loading="lazy"></a>
+<a href="assets/img/galeria/4.jpg" class="glightbox" aria-label="Ampliar Carburo de tungsteno"><img src="assets/img/galeria/4.jpg" alt="Anillos y bujes de carburo de tungsteno" width="621" height="412" decoding="async" loading="lazy"></a>
+<a href="assets/img/galeria/5.jpg" class="glightbox" aria-label="Ampliar Electroerosión"><img src="assets/img/galeria/5.jpg" alt="Punzón y matriz con perfil de estrella" width="621" height="412" decoding="async" loading="lazy"></a>
+<a href="assets/img/galeria/6.jpg" class="glightbox" aria-label="Ampliar Piezas especiales"><img src="assets/img/galeria/6.jpg" alt="Engranaje helicoidal con cubo mecanizado" width="621" height="412" decoding="async" loading="lazy"></a>
+</div>
+<p class="work-note">Imágenes ilustrativas de los procesos y componentes.</p>
+<dialog id="work-view" aria-label="Imagen ampliada" data-lenis-prevent><button type="button" aria-label="Cerrar" data-close>×</button><img alt=""><div class="work-controls"><button type="button" data-prev aria-label="Anterior">←</button><span aria-live="polite"></span><button type="button" data-next aria-label="Siguiente">→</button></div></dialog>
 
                 </div>
 
@@ -873,7 +860,7 @@ COMERCIO EXTERIOR
         <div class="export-image"
             data-aos="fade-right">
 
-            <img src="assets/img/exportacion.png"
+            <img src="assets/img/exportacion.jpg"
                 alt="Comercio Exterior">
 
         </div>
@@ -959,7 +946,7 @@ CTA
 
 <section class="cta">
 
-    <div class="cta-overlay"></div>
+    <div class="depth" aria-hidden="true"></div><div class="cta-overlay"></div>
 
     <div class="container">
 
@@ -1201,13 +1188,13 @@ WHATSAPP
 SCRIPTS
 ===========================-->
 
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
 
-<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+
+
+
+<script async src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
 
 <script src="assets/js/app.js"></script>
 

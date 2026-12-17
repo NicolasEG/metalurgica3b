@@ -30,12 +30,12 @@
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+    
 
     <link rel="stylesheet"
         href="assets/css/style.css">
 
+<noscript><style>.preloader,.isel,.work-tools{display:none!important}</style></noscript>
 </head>
 
 <body>
@@ -100,7 +100,7 @@
 
             </a>
 
-            <button id="menuBtn">
+            <button id="menuBtn" type="button" aria-controls="nav" aria-label="Menú" aria-expanded="false">
 
                 <i class="fa-solid fa-bars"></i>
 
@@ -120,7 +120,7 @@ HERO
 
     <div class="hero-image">
 
-        <img src="assets/img/hero-contacto.png"
+        <img fetchpriority="high" src="assets/img/hero-contacto.jpg"
             alt="Contacto">
 
     </div>
@@ -370,7 +370,7 @@ CTA
 
 <section class="cta">
 
-    <div class="cta-overlay"></div>
+    <div class="depth" aria-hidden="true"></div><div class="cta-overlay"></div>
 
     <div class="container">
 
@@ -594,7 +594,7 @@ class="whatsapp">
 
 </a>
 
-<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
 
 <script src="assets/js/app.js"></script>
 
