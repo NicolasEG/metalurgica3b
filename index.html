@@ -39,11 +39,7 @@ PRELOADER
 
 <div class="preloader" aria-hidden="true">
 
-    <div class="loader-logo">
-
-        <img src="assets/img/logo2.png" alt="Metalúrgica Tres B">
-
-    </div>
+    <span class="load-line"></span>
 
 </div>
 
@@ -139,7 +135,7 @@ HERO
 
     <div class="hero-image">
 
-        <img fetchpriority="high" src="assets/img/hero.jpg" alt="Metalúrgica Tres B">
+        <picture><source media="(max-width:768px)" srcset="assets/img/hero-movil.jpg"><img fetchpriority="high" src="assets/img/hero.jpg" alt="Metalúrgica Tres B"></picture>
 
     </div>
 
@@ -152,7 +148,7 @@ HERO
             data-aos="zoom-in"
             data-aos-duration="1200">
 
-            <img src="assets/img/logo.png" alt="Metalúrgica Tres B">
+            <img class="brand-wide" src="assets/img/logo.png" alt="Metalúrgica Tres B"><div class="brand-mobile"><img src="assets/img/logo2.png" alt=""><h1>Metalúrgica <strong>Tres B</strong></h1></div>
 
         </div>
 
@@ -424,7 +420,7 @@ desafíos de la industria actual.
 
                                 </p>
 
-                                <a href="servicios.html">
+                                <a href="servicios.html#electroerosion">
 
                                     Ver servicio
 
@@ -465,7 +461,7 @@ desafíos de la industria actual.
 
                                 </p>
 
-                                <a href="servicios.html">
+                                <a href="servicios.html#matrices">
 
                                     Ver servicio
 
@@ -505,7 +501,7 @@ desafíos de la industria actual.
 
                                 </p>
 
-                                <a href="servicios.html">
+                                <a href="servicios.html#rectificados">
 
                                     Ver servicio
 
@@ -544,7 +540,7 @@ desafíos de la industria actual.
 
                                 </p>
 
-                                <a href="servicios.html">
+                                <a href="servicios.html#carburo">
 
                                     Ver servicio
 
@@ -584,7 +580,7 @@ desafíos de la industria actual.
 
                                 </p>
 
-                                <a href="servicios.html">
+                                <a href="servicios.html#mecanizado">
 
                                     Ver servicio
 
@@ -624,7 +620,7 @@ desafíos de la industria actual.
 
                                 </p>
 
-                                <a href="servicios.html">
+                                <a href="servicios.html#especiales">
 
                                     Ver servicio
 
@@ -998,8 +994,8 @@ FOOTER
 
         <div class="footer-about">
 
-            <img src="assets/img/logo.png"
-                alt="Metalúrgica Tres B">
+            <picture><source media="(max-width:768px)" srcset="assets/img/logo2.png"><img src="assets/img/logo.png"
+                alt="Metalúrgica Tres B"></picture>
 
             <p>
 
@@ -1194,7 +1190,7 @@ SCRIPTS
 
 
 
-<script async src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+
 
 <script src="assets/js/app.js"></script>
 

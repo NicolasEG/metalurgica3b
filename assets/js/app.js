@@ -10,8 +10,8 @@ function start(){
 }
 if($('.preloader')&&!reduced){
  const ready=img=>img?.decode?img.decode().catch(()=>{}):Promise.resolve();
- Promise.all([ready($('.loader-logo img')),ready($('.hero-image img')),new Promise(r=>setTimeout(r,420))]).then(start);
- setTimeout(start,1600);
+ Promise.all([ready($('.hero-image img')),new Promise(r=>setTimeout(r,240))]).then(start);
+ setTimeout(start,1200);
 }else start();
 addEventListener('pageshow',e=>{if(e.persisted)start()});
 const nav=$('#nav'),menu=$('#menuBtn');
@@ -24,28 +24,19 @@ function toggleMenu(open){
 menu?.addEventListener('click',()=>toggleMenu(!nav.classList.contains('active')));
 nav?.addEventListener('click',e=>{if(e.target.closest('a'))toggleMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav?.classList.contains('active')){toggleMenu(false);menu.focus()}});
-let lenis;
-function smooth(){
- if(reduced||lenis||typeof Lenis==='undefined')return;
- lenis=new Lenis({duration:1.06,smoothWheel:true,smoothTouch:false});
- const frame=t=>{lenis.raf(t);requestAnimationFrame(frame)};
- requestAnimationFrame(frame)
-}
-document.querySelector('script[src*="lenis"]')?.addEventListener('load',smooth);
-smooth();
 all('a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{
  const id=link.hash.slice(1);
  if(!id){e.preventDefault();return}
  const target=document.getElementById(id);
  if(!target)return;
  e.preventDefault();
- if(lenis)lenis.scrollTo(target,{offset:-84});else target.scrollIntoView({behavior:reduced?'instant':'smooth'});
+ target.scrollIntoView({behavior:reduced?'instant':'smooth'});
  history.replaceState(null,'','#'+id)
 }));
 all('img').forEach(img=>{
- if(!img.closest('.hero,header,.preloader')){img.loading='lazy';img.decoding='async'}
+ if(!img.closest('.hero,header,.preloader,dialog')){img.loading='lazy';img.decoding='async'}
 });
-function once(items,show,margin='0px 0px -5%'){
+function once(items,show,margin='0px 0px 36px'){
  if(reduced||!('IntersectionObserver'in window)){items.forEach(show);return}
  const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
    if(isIntersecting){io.unobserve(target);show(target)}
@@ -56,7 +47,7 @@ const reveal=all('[data-aos],.section-title,.cta-content,.parallax-content,.work
 const targets=reveal.filter(el=>!el.closest('dialog')&&!reveal.some(p=>p!==el&&p.contains(el)&&!el.matches('.input-group,.contact-card')));
 targets.forEach(el=>{
  const i=Array.from(el.parentElement.children).indexOf(el);
- const delay=Math.min(280,Number(el.dataset.aosDelay)||((i%3)*65));
+ const delay=Math.min(140,Number(el.dataset.aosDelay)||((i%3)*40));
  el.style.setProperty('--wait',delay+'ms');
  el.classList.add('scroll-in');
 });
@@ -78,16 +69,19 @@ once(all('.stat h3'),el=>{
 const header=$('#header'),wa=$('.whatsapp'),hero=$('.hero-image'),progress=document.createElement('div');
 progress.className='scroll-progress';progress.setAttribute('aria-hidden','true');document.body.append(progress);
 const sections=all('section[id]'),links=all('#nav a[href^="#"]'),layers=all('.depth');
+let sectionOffsets=[],depthOffsets=[],heroHeight=0;
 let queued=false,resize=true,range=1,active,scrolled,visible,last=-1;
 function paint(){
  queued=false;
  const y=Math.max(0,scrollY),h=innerHeight;
  if(last===y&&!resize)return;
  if(resize)range=Math.max(1,root.scrollHeight-h);
- const bounds=sections.map(s=>s.getBoundingClientRect());
- const current=bounds.findIndex(b=>b.top<=150&&b.bottom>150);
- const frames=reduced?[]:layers.map(el=>el.parentElement.getBoundingClientRect());
- const cover=hero?.getBoundingClientRect();
+ if(resize){
+   sectionOffsets=sections.map(el=>[el.offsetTop,el.offsetTop+el.offsetHeight]);
+   depthOffsets=layers.map(el=>[el.parentElement.offsetTop,el.parentElement.offsetHeight]);
+   heroHeight=hero?.offsetHeight||0;
+ }
+ const current=sectionOffsets.findIndex(([a,b])=>y+100>=a&&y+100<b);
  if(scrolled!==(y>60)){scrolled=y>60;header?.classList.toggle('scrolled',scrolled)}
  if(visible!==(y>500)){visible=y>500;wa?.classList.toggle('is-up',visible)}
  if(current!==active&&links.length){
@@ -95,8 +89,9 @@ function paint(){
    all('#nav a').forEach(a=>a.classList.toggle('active',current<0?a.getAttribute('href')==='index.html':a.hash==='#'+sections[current].id))
  }
  progress.style.transform='scaleX('+Math.min(1,y/range)+')';
- if(!reduced&&hero&&(resize||y<cover.height||last<cover.height))hero.style.translate='0 '+Math.min(cover.height,y)*.17+'px';
- frames.forEach((b,i)=>{
+ if(!reduced&&hero&&(resize||y<heroHeight||last<heroHeight))hero.style.translate='0 '+Math.min(heroHeight,y)*(innerWidth<=768?.095:.17)+'px';
+ if(!reduced)depthOffsets.forEach(([offset,height],i)=>{
+   const b={top:offset-y,bottom:offset+height-y,height};
    if(b.bottom<0||b.top>h)return;
    const progress=(h-b.top)/(h+b.height)-.5;
    layers[i].style.transform='translate3d(0,'+(progress*b.height*.34).toFixed(2)+'px,0)'
@@ -107,8 +102,11 @@ function queue(){if(!queued){queued=true;requestAnimationFrame(paint)}}
 function measure(){resize=true;queue()}
 addEventListener('scroll',queue,{passive:true});addEventListener('resize',measure);addEventListener('load',measure);
 if('ResizeObserver'in window)new ResizeObserver(measure).observe(document.body);
+if(hero&&'IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+ hero.querySelector('img').style.animationPlayState=entry.isIntersecting?'running':'paused'
+}).observe(hero.parentElement);
 paint();
-if(!reduced&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+if(innerWidth>768&&!reduced&&matchMedia('(hover:hover) and (pointer:fine)').matches){
  all('.service-card').forEach(card=>{
    let frame=0,x,y;
    card.addEventListener('pointermove',e=>{
@@ -186,7 +184,7 @@ if(gallery){
  }
  function open(i){
    if(!dialog.showModal){location.href=photos[i].href;return}
-   if(!dialog.open){dialog.showModal();lenis?.stop()}
+   if(!dialog.open){dialog.showModal();}
    select(i)
  }
  function mode(gridMode){
@@ -210,7 +208,7 @@ if(gallery){
  all('[data-next]').forEach(b=>b.onclick=()=>select(index+1));
  $('[data-open]').onclick=()=>open(index);
  $('[data-close]').onclick=()=>dialog.close();
- dialog.onclose=()=>{lenis?.start();measure()};
+ dialog.onclose=()=>{measure()};
  dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
  dialog.onkeydown=e=>{if(e.key==='ArrowLeft')select(index-1);if(e.key==='ArrowRight')select(index+1)};
  full.onclick=()=>full.classList.toggle('magnified');
